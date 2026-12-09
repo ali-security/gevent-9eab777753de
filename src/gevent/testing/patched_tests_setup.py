@@ -1373,6 +1373,14 @@ if OSX:
             'test_socket.GeneralModuleTests.test_getaddrinfo_ipv6_scopeid_symbolic',
         ]
 
+if RESOLVER_ARES and PY38 and sys.platform.startswith('linux'):
+    disabled_tests += [
+        # Same c-ares failure as noted for OSX above, now seen on current
+        # Linux GitHub runners: the symbolic IPv6 scope id ('%<ifname>') is not
+        # resolved by c-ares the way the stdlib test expects.
+        'test_socket.GeneralModuleTests.test_getaddrinfo_ipv6_scopeid_symbolic',
+    ]
+
 if PY39:
 
     disabled_tests += [

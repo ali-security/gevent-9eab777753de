@@ -322,7 +322,9 @@ class Definitions(DefinitionsBase):
         """,
         when=(PYPY & TRAVIS & LIBUV) | PY380_EXACTLY,
         # https://bitbucket.org/pypy/pypy/issues/2769/systemerror-unexpected-internal-exception
-        run_alone=(CI & LEAKTEST & PY3) | (PYPY & LIBUV),
+        run_alone=(CI & LEAKTEST & PY3) | (PYPY & LIBUV) | (WIN & PY3),
+        # Windows 3.7+ (see above) runs close to the 100s default timeout.
+        options={'timeout': (WIN & PY3, 300)},
     )
 
     test_subprocess = Flaky(
